@@ -54,3 +54,18 @@ Press `q` in the preview window to quit early.
 - No deep-learning model — fast and lightweight, but not competition-grade accuracy.
 - Works best on standard APA/BCA ball colors over green or blue felt.
 - Overlapping balls in a tight rack may produce low-confidence labels until balls separate.
+
+## GitHub authentication
+
+Verify CLI access:
+
+```bash
+./scripts/verify_github_auth.sh
+```
+
+If your personal access token was exposed in logs, rotate it:
+
+1. Create a new token at [github.com/settings/tokens](https://github.com/settings/tokens) with the `repo` scope
+2. Update the CLI: `echo YOUR_NEW_TOKEN | gh auth login --with-token`
+3. Revoke the old token on the same settings page
+4. Re-run `./scripts/verify_github_auth.sh` to confirm access
